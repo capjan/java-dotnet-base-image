@@ -1,7 +1,8 @@
 #!/bin/zsh
 
 # make all requests to unset environment variables an error
-set -u
+set -eu
+set -o pipefail
 
-docker login -u $DOCKER_USER -p $DOCKER_ACCESS_TOKEN
-docker push $DOCKER_USER/java-dotnet-base
+printf '%s' "${DOCKER_ACCESS_TOKEN:?Missing Docker access token}" | docker login --username "${DOCKER_USER:?Missing Docker username}" --password-stdin
+docker push "$DOCKER_USER/java-dotnet-base"
